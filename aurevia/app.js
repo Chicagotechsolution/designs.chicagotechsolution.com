@@ -14,13 +14,15 @@ const PRODUCTS = [
   {id:'loose030',name:'0.30ct Oval Natural Diamond (Loose)', meta:'J / VVS2 · VG Cut · IGI Certified', price:310, cat:'loose', img:CDN+'files/0.30ct_Oval_Natural_Diamond_Colour_J_Clarity_VVS2_Cut_VG_IGI_Certified.webp?v=1795079256&width=1200'}
 ];
 const LOGOS = {blush:'assets/logo-blush-sm.png', royal:'assets/logo-royal-sm.png', black:'assets/logo-black-sm.png', maroon:'assets/logo-maroon-sm.png'};
+const LOGOS_INK = {blush:'assets/logo-blush-ink.png', royal:'assets/logo-royal-ink.png', black:'assets/logo-black-sm.png', maroon:'assets/logo-maroon-ink.png'};
 const money = n => '$' + n.toLocaleString('en-US');
 const qs = k => new URLSearchParams(location.search).get(k);
 
 /* theme */
 function setTheme(t){ localStorage.setItem('av_theme', t); document.documentElement.setAttribute('data-theme', t);
   document.querySelectorAll('.themer button').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
-  document.querySelectorAll('img.js-logo').forEach(i=>i.src=LOGOS[t]); }
+  document.querySelectorAll('img.js-logo-h').forEach(i=>i.src=LOGOS_INK[t]);
+  document.querySelectorAll('img.js-logo-f').forEach(i=>i.src=LOGOS[t]); }
 function theme(){ return localStorage.getItem('av_theme') || 'blush'; }
 
 /* cart */
@@ -36,7 +38,7 @@ function paintCount(){ document.querySelectorAll('.js-count').forEach(e=>e.textC
 /* layout */
 function header(active){
   return `<div class="announce">Complimentary insured shipping · Loose diamonds delivered in 24–48 hours across California</div>
-  <nav class="nav"><a class="brand" href="index.html"><img class="js-logo" src="${LOGOS[theme()]}" alt="Aurevia Fine Jewelry"></a>
+  <nav class="nav"><a class="brand" href="index.html"><img class="js-logo-h" src="${LOGOS_INK[theme()]}" alt="Aurevia Fine Jewelry"></a>
   <div class="links">
     <a href="shop.html?cat=engagement">Engagement Rings</a>
     <a href="shop.html?cat=wedding">Wedding Rings</a>
@@ -51,7 +53,7 @@ function header(active){
 }
 function footer(){
   return `<footer><div class="wrap"><div class="cols">
-  <div style="max-width:280px"><span class="logoplate"><img class="js-logo" src="${LOGOS[theme()]}" alt="Aurevia Fine Jewelry logo"></span>
+  <div style="max-width:280px"><span class="logoplate"><img class="js-logo-f" src="${LOGOS[theme()]}" alt="Aurevia Fine Jewelry logo"></span>
   <p style="font-size:13px">Fine jewelry, lab-grown and natural diamonds. Made to order in California.</p></div>
   <div><b>Shop</b><a href="shop.html?cat=engagement">Engagement Rings</a><a href="shop.html?cat=wedding">Wedding Rings</a><a href="shop.html?cat=loose">Loose Diamonds</a><a href="shop.html?cat=fine">Fine Jewelry</a></div>
   <div><b>Learn</b><a href="#">Lab-Grown vs Natural</a><a href="#">The 4Cs Guide</a><a href="#">Ring Size Guide</a><a href="#">Certificates</a></div>
