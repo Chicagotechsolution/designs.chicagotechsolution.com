@@ -14,7 +14,7 @@ const PRODUCTS = [
   {id:'loose030',name:'0.30ct Oval Natural Diamond (Loose)', meta:'J / VVS2 · VG Cut · IGI Certified', price:310, cat:'loose', img:CDN+'files/0.30ct_Oval_Natural_Diamond_Colour_J_Clarity_VVS2_Cut_VG_IGI_Certified.webp?v=1795079256&width=1200'}
 ];
 const LOGOS = {blush:'assets/logo-blush-sm.png', royal:'assets/logo-royal-sm.png', black:'assets/logo-black-sm.png', maroon:'assets/logo-maroon-sm.png'};
-const LOGOS_INK = {blush:'assets/logo-blush-ink.png', royal:'assets/logo-royal-ink.png', black:'assets/logo-black-sm.png', maroon:'assets/logo-maroon-ink.png'};
+const LOGOS_INK = {blush:'assets/logo-blush-nav.png', royal:'assets/logo-royal-nav.png', black:'assets/logo-black-nav.png', maroon:'assets/logo-maroon-nav.png'};
 const money = n => '$' + n.toLocaleString('en-US');
 const qs = k => new URLSearchParams(location.search).get(k);
 
