@@ -53,12 +53,13 @@ function header(active){
   </div></nav>`;
 }
 function footer(){
-  return `<footer><div class="wrap"><div class="cols">
-  <div style="max-width:280px"><span class="logoplate"><img class="js-logo-f" src="${LOGOS[theme()]}" alt="Aurevia Fine Jewelry logo"></span>
+  return `<footer><div class="wrap"><div class="cols toprow">
+  <div class="brandcol"><span class="logoplate"><img class="js-logo-f" src="${LOGOS[theme()]}" alt="Aurevia Fine Jewelry logo"></span>
   <p style="font-size:13px">Fine jewelry, lab-grown and natural diamonds. Made to order in California.</p></div>
-  <div><b>Shop</b><a href="shop.html?cat=engagement">Engagement Rings</a><a href="shop.html?cat=wedding">Wedding Rings</a><a href="shop.html?cat=loose">Loose Diamonds</a><a href="shop.html?cat=fine">Fine Jewelry</a></div>
-  <div><b>Learn</b><a href="#">Lab-Grown vs Natural</a><a href="#">The 4Cs Guide</a><a href="#">Ring Size Guide</a><a href="#">Certificates</a></div>
-  <div><b>Support</b><a href="#">Shipping &amp; Returns</a><a href="#">30-Day Guarantee</a><a href="#">Financing</a><a href="#">Contact Us</a></div></div>
+  <div><b>Shop</b><a href="shop.html?cat=engagement">Engagement Rings</a><a href="shop.html?cat=wedding">Wedding Rings</a><a href="shop.html?cat=loose">Loose Diamonds</a><a href="shop.html?cat=fine">Fine Jewelry</a></div></div>
+  <div class="cols botrow">
+  <div><b>Support</b><a href="#">Shipping &amp; Returns</a><a href="#">30-Day Guarantee</a><a href="#">Financing</a><a href="#">Contact Us</a></div>
+  <div><b>Learn</b><a href="#">Lab-Grown vs Natural</a><a href="#">The 4Cs Guide</a><a href="#">Ring Size Guide</a><a href="#">Certificates</a></div></div>
   <div class="legal">© Aurevia Fine Jewelry · California · IGI &amp; GIA certified diamonds · Design prototype for review — pricing shown is sample data; no real orders or payments are processed.</div>
   </div></footer>
   <div class="themer"><span>THEME</span>
