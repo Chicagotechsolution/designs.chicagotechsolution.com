@@ -108,7 +108,10 @@ footer .cols b{color:#fff;display:block;margin-bottom:8px;font-size:13.5px}
 footer .cols a{display:block;font-size:13px;margin:6px 0;opacity:.9}
 footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:16px;font-size:12px;opacity:.8}
 footer .logoplate{display:inline-block;margin-bottom:10px}
-footer .logoplate img{height:112px;display:block}
+footer .logoplate img{height:170px;display:block;max-width:100%}
+footer .toprow{flex-wrap:nowrap;align-items:flex-start;margin-bottom:34px}
+footer .brandcol{max-width:300px;flex:1 1 55%}
+footer .botrow{justify-content:flex-start;gap:72px}
 /* shop */
 .shopbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
 .chip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer}
@@ -163,6 +166,7 @@ footer .logoplate img{height:112px;display:block}
   .nav{padding:12px 16px;gap:10px}
   .nav .brand img{height:52px}
   .burger{display:inline-flex}
+  .nav .btn{display:none}
   .nav .links{display:none;flex-direction:column;width:100%;order:4;gap:0;border-top:1px solid var(--border);padding-top:6px;margin-top:4px}
   .nav .links a{padding:12px 4px;font-size:15px;border-bottom:1px solid var(--border)}
   .nav.open .links{display:flex}
@@ -185,5 +189,9 @@ footer .logoplate img{height:112px;display:block}
   .row{gap:10px;padding:10px}
   .row img{width:64px;height:64px}
   footer .cols{gap:24px}
+  footer .logoplate img{height:118px}
+  footer .brandcol{flex:1 1 52%}
+  footer .toprow{margin-bottom:26px}
+  footer .botrow{gap:40px}
   .themer{bottom:12px;right:12px;padding:6px 10px}
 }

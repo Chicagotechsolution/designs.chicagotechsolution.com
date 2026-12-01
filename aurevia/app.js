@@ -13,7 +13,7 @@ const PRODUCTS = [
   {id:'cocktail',name:'Three-Stone Cocktail Ring', meta:'14K Yellow Gold · High Jewelry', price:1890, cat:'fine', img:CDN+'files/Aurevia-Reel-Three-Stone-Cocktail-Ring-cover.jpg?v=1794507505&width=1200'},
   {id:'loose030',name:'0.30ct Oval Natural Diamond (Loose)', meta:'J / VVS2 · VG Cut · IGI Certified', price:310, cat:'loose', img:CDN+'files/0.30ct_Oval_Natural_Diamond_Colour_J_Clarity_VVS2_Cut_VG_IGI_Certified.webp?v=1795079256&width=1200'}
 ];
-const LOGOS = {blush:'assets/logo-blush-sm.png', royal:'assets/logo-royal-sm.png', black:'assets/logo-black-sm.png', maroon:'assets/logo-maroon-sm.png'};
+const LOGOS = {blush:'assets/logo-blush-foot.png', royal:'assets/logo-royal-foot.png', black:'assets/logo-black-foot.png', maroon:'assets/logo-maroon-foot.png'};
 const LOGOS_INK = {blush:'assets/logo-blush-nav.png', royal:'assets/logo-royal-nav.png', black:'assets/logo-black-nav.png', maroon:'assets/logo-maroon-nav.png'};
 const money = n => '$' + n.toLocaleString('en-US');
 const qs = k => new URLSearchParams(location.search).get(k);
@@ -53,12 +53,13 @@ function header(active){
   </div></nav>`;
 }
 function footer(){
-  return `<footer><div class="wrap"><div class="cols">
-  <div style="max-width:280px"><span class="logoplate"><img class="js-logo-f" src="${LOGOS[theme()]}" alt="Aurevia Fine Jewelry logo"></span>
+  return `<footer><div class="wrap"><div class="cols toprow">
+  <div class="brandcol"><span class="logoplate"><img class="js-logo-f" src="${LOGOS[theme()]}" alt="Aurevia Fine Jewelry logo"></span>
   <p style="font-size:13px">Fine jewelry, lab-grown and natural diamonds. Made to order in California.</p></div>
-  <div><b>Shop</b><a href="shop.html?cat=engagement">Engagement Rings</a><a href="shop.html?cat=wedding">Wedding Rings</a><a href="shop.html?cat=loose">Loose Diamonds</a><a href="shop.html?cat=fine">Fine Jewelry</a></div>
-  <div><b>Learn</b><a href="#">Lab-Grown vs Natural</a><a href="#">The 4Cs Guide</a><a href="#">Ring Size Guide</a><a href="#">Certificates</a></div>
-  <div><b>Support</b><a href="#">Shipping &amp; Returns</a><a href="#">30-Day Guarantee</a><a href="#">Financing</a><a href="#">Contact Us</a></div></div>
+  <div><b>Shop</b><a href="shop.html?cat=engagement">Engagement Rings</a><a href="shop.html?cat=wedding">Wedding Rings</a><a href="shop.html?cat=loose">Loose Diamonds</a><a href="shop.html?cat=fine">Fine Jewelry</a></div></div>
+  <div class="cols botrow">
+  <div><b>Support</b><a href="#">Shipping &amp; Returns</a><a href="#">30-Day Guarantee</a><a href="#">Financing</a><a href="#">Contact Us</a></div>
+  <div><b>Learn</b><a href="#">Lab-Grown vs Natural</a><a href="#">The 4Cs Guide</a><a href="#">Ring Size Guide</a><a href="#">Certificates</a></div></div>
   <div class="legal">© Aurevia Fine Jewelry · California · IGI &amp; GIA certified diamonds · Design prototype for review — pricing shown is sample data; no real orders or payments are processed.</div>
   </div></footer>
   <div class="themer"><span>THEME</span>
