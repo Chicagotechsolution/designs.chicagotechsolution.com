@@ -13,8 +13,8 @@ const PRODUCTS = [
   {id:'cocktail',name:'Three-Stone Cocktail Ring', meta:'14K Yellow Gold · High Jewelry', price:1890, cat:'fine', img:CDN+'files/Aurevia-Reel-Three-Stone-Cocktail-Ring-cover.jpg?v=1794507505&width=1200'},
   {id:'loose030',name:'0.30ct Oval Natural Diamond (Loose)', meta:'J / VVS2 · VG Cut · IGI Certified', price:310, cat:'loose', img:CDN+'files/0.30ct_Oval_Natural_Diamond_Colour_J_Clarity_VVS2_Cut_VG_IGI_Certified.webp?v=1795079256&width=1200'}
 ];
-const LOGOS = {blush:'assets/logo-blush-foot.png', royal:'assets/logo-royal-foot.png', black:'assets/logo-black-foot.png', maroon:'assets/logo-maroon-foot.png'};
-const LOGOS_INK = {blush:'assets/logo-blush-nav.png', royal:'assets/logo-royal-nav.png', black:'assets/logo-black-nav.png', maroon:'assets/logo-maroon-nav.png'};
+const LOGOS = {blush:'assets/logo-blush-foot.png', royal:'assets/logo-royal-foot.png', black:'assets/logo-black-foot.png', maroon:'assets/logo-maroon-foot.png', emerald:'assets/logo-blush-foot.png'};
+const LOGOS_INK = {blush:'assets/logo-blush-nav.png', royal:'assets/logo-royal-nav.png', black:'assets/logo-black-nav.png', maroon:'assets/logo-maroon-nav.png', emerald:'assets/logo-blush-foot.png'};
 const money = n => '$' + n.toLocaleString('en-US');
 const qs = k => new URLSearchParams(location.search).get(k);
 
@@ -66,7 +66,8 @@ function footer(){
   <button class="th-blush" data-t="blush" title="Blush Pink & Gold" aria-label="Blush theme"></button>
   <button class="th-royal" data-t="royal" title="Royal Blue & Gold" aria-label="Royal blue theme"></button>
   <button class="th-black" data-t="black" title="Black & Gold" aria-label="Black theme"></button>
-  <button class="th-maroon" data-t="maroon" title="Maroon & Gold" aria-label="Maroon theme"></button></div>`;
+  <button class="th-maroon" data-t="maroon" title="Maroon & Gold" aria-label="Maroon theme"></button>
+  <button class="th-emerald" data-t="emerald" title="Emerald, Red & White" aria-label="Emerald theme"></button></div>`;
 }
 function pcard(p){
   return `<div class="pcard"><a href="product.html?id=${p.id}"><img src="${p.img}" alt="${p.name}" loading="lazy"></a>
