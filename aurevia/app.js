@@ -13,7 +13,7 @@ const PRODUCTS = [
   {id:'cocktail',name:'Three-Stone Cocktail Ring', meta:'14K Yellow Gold · High Jewelry', price:1890, cat:'fine', img:CDN+'files/Aurevia-Reel-Three-Stone-Cocktail-Ring-cover.jpg?v=1794507505&width=1200'},
   {id:'loose030',name:'0.30ct Oval Natural Diamond (Loose)', meta:'J / VVS2 · VG Cut · IGI Certified', price:310, cat:'loose', img:CDN+'files/0.30ct_Oval_Natural_Diamond_Colour_J_Clarity_VVS2_Cut_VG_IGI_Certified.webp?v=1795079256&width=1200'}
 ];
-const LOGOS = {blush:'assets/logo-blush.jpg', royal:'assets/logo-royal.jpg', black:'assets/logo-black.jpg', maroon:'assets/logo-maroon.jpg'};
+const LOGOS = {blush:'assets/logo-blush-sm.png', royal:'assets/logo-royal-sm.png', black:'assets/logo-black-sm.png', maroon:'assets/logo-maroon-sm.png'};
 const money = n => '$' + n.toLocaleString('en-US');
 const qs = k => new URLSearchParams(location.search).get(k);
 

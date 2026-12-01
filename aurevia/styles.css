@@ -87,7 +87,7 @@ footer .cols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
 footer .cols b{color:#fff;display:block;margin-bottom:8px;font-size:13.5px}
 footer .cols a{display:block;font-size:13px;margin:6px 0;opacity:.9}
 footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:16px;font-size:12px;opacity:.8}
-footer .logoplate{background:#0B0A09;display:inline-block;border-radius:6px;padding:8px;margin-bottom:10px}
+footer .logoplate{display:inline-block;margin-bottom:10px}
 footer .logoplate img{height:84px;display:block}
 /* shop */
 .shopbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
