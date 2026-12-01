@@ -46,9 +46,10 @@ function header(active){
     <a href="shop.html?cat=loose">Loose Diamonds</a>
     <a href="shop.html">Shop All</a>
   </div>
-  <div style="display:flex;gap:16px;align-items:center">
+  <div style="display:flex;gap:14px;align-items:center">
     <a class="cartlink" href="cart.html">Cart <span class="count js-count">0</span></a>
     <a class="btn" href="shop.html?cat=engagement">Design Your Ring</a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div></nav>`;
 }
 function footer(){
