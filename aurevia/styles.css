@@ -21,6 +21,16 @@
   --tilebg:#D4AF37; --tileink:#2A1F07; --tileact:#5A4206;
   --stepbg:#1B2A6B; --stepink:#FFFFFF; --stepnum:#E8C45A; --stepmuted:#C7D1F2; --stepborder:none;
 }
+[data-theme="emerald"]{
+  --bg:#0C2B20; --ink:#EAF4EE; --muted:#B4CFC2; --soft:#8FA99C;
+  --panel:#14382B; --card:#14382B; --border:#235441;
+  --heroA:#113126; --heroB:#17402F; --heroInk:#FFFFFF; --heroMuted:#C7DCD0; --kick:#E8C45A;
+  --gold:#C2252F; --goldInk:#FFFFFF; --goldText:#E8C45A;
+  --band:#071E16; --bandInk:#D9E8DF; --foot:#092219; --footInk:#C7DCD0;
+  --logo:url('assets/logo-black.jpg');
+  --tilebg:#7E1B24; --tileink:#FFFFFF; --tileact:#E8C45A;
+  --stepbg:#7E1B24; --stepink:#FFFFFF; --stepnum:#E8C45A; --stepmuted:#F0D9DC; --stepborder:none;
+}
 [data-theme="black"]{
   --bg:#121110; --ink:#F2EADB; --muted:#BBAE93; --soft:#8E8574;
   --panel:#1C1915; --card:#1C1915; --border:#2E2A22;
@@ -156,6 +166,7 @@ footer .botrow{justify-content:flex-start;gap:72px}
 .th-royal{background:linear-gradient(135deg,#2E3F9E 50%,#C9A227 50%)}
 .th-black{background:linear-gradient(135deg,#121110 50%,#D4AF37 50%)}
 .th-maroon{background:linear-gradient(135deg,#6E2230 50%,#C9A227 50%)}
+.th-emerald{background:linear-gradient(135deg,#0C2B20 50%,#C2252F 50%)}
 .empty{text-align:center;color:var(--muted);padding:60px 0}
 .pagehead{padding:46px 0 8px}
 .pagehead h1{font-size:40px}
