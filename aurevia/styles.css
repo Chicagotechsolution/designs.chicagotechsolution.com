@@ -163,6 +163,7 @@ footer .logoplate img{height:112px;display:block}
   .nav{padding:12px 16px;gap:10px}
   .nav .brand img{height:52px}
   .burger{display:inline-flex}
+  .nav .btn{display:none}
   .nav .links{display:none;flex-direction:column;width:100%;order:4;gap:0;border-top:1px solid var(--border);padding-top:6px;margin-top:4px}
   .nav .links a{padding:12px 4px;font-size:15px;border-bottom:1px solid var(--border)}
   .nav.open .links{display:flex}
