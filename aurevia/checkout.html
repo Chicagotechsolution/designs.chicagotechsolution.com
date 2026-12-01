@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Checkout — Aurevia Fine Jewelry</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="checkout">
+<div id="hdr"></div>
+<div class="wrap"><div class="checkwrap">
+<div class="left">
+<h1 style="font-size:34px">Checkout</h1>
+<p class="demoNote">Prototype test mode — nothing is charged and no order is placed with the store. Do not enter real card details.</p>
+<form onsubmit="return placeOrder(event)">
+<h3 style="margin-top:10px">Contact &amp; shipping</h3>
+<div class="form">
+<div><label>First name</label><input required placeholder="Jane"></div>
+<div><label>Last name</label><input required placeholder="Doe"></div>
+<div class="full"><label>Email</label><input type="email" required placeholder="jane@example.com"></div>
+<div class="full"><label>Address</label><input required placeholder="123 Market St"></div>
+<div><label>City</label><input required placeholder="Fremont"></div>
+<div><label>State / ZIP</label><input required placeholder="CA · 94538"></div>
+</div>
+<h3>Delivery</h3>
+<div class="form">
+<div class="full"><label>Method</label><input value="Free insured shipping — 24–48hr California delivery on loose stones" readonly></div>
+</div>
+<h3>Payment</h3>
+<div class="form">
+<div class="full"><label>Card number (disabled in demo)</label><input disabled placeholder="•••• •••• •••• ••••"></div>
+<div><label>Expiry (disabled)</label><input disabled placeholder="MM / YY"></div>
+<div><label>CVC (disabled)</label><input disabled placeholder="•••"></div>
+</div>
+<p style="font-size:12.5px;color:var(--soft)">On the live store this is Shopify's secure checkout with Shop Pay, financing and Apple/Google Pay.</p>
+<button class="btn big" type="submit" style="width:100%;margin-top:8px">Place Test Order</button>
+</form>
+</div>
+<div class="right">
+<div class="totals" style="margin:0"><h3 style="margin-bottom:10px">Order summary</h3><div id="sum"></div></div>
+</div>
+</div></div>
+<div id="ftr"></div>
+</body>
+</html>
