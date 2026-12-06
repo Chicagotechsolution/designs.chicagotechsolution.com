@@ -1,13 +1,13 @@
 /* Aurevia Fine Jewelry — clickable prototype (test mode, no real payments) */
 const CDN = 'https://www.aureviafinejewelry.com/cdn/shop/';
 const PRODUCTS = [
-  {id:'oval4',   name:'4.00ct Oval Lab-Grown Diamond Ring', meta:'14K White Gold · E / VVS2 · IGI Certified', price:3850, cat:'engagement', img:CDN+'files/photo-01.jpg?v=1795043304&width=1200'},
-  {id:'round3',  name:'3.00ct Round Lab-Grown Diamond Ring', meta:'14K White Gold · F / VVS2 · IGI Certified', price:2990, cat:'engagement', img:CDN+'files/s-l1600_91eaa469-ee34-4734-8699-83e5d850c932.webp?v=1793131735&width=1200'},
-  {id:'marq467', name:'4.67ct Marquise Lab-Grown Engagement Ring', meta:'14K Gold · IGI Certified', price:4480, cat:'engagement', img:CDN+'files/s-l1600_126c9fc4-6729-47ed-ade7-e10f1416b4c1.webp?v=1793131930&width=1200'},
-  {id:'oval6',   name:'6.00ct Oval Lab-Grown Diamond Ring', meta:'14K Yellow Gold · IGI Certified', price:6450, cat:'engagement', img:CDN+'files/6ct-oval-ebay-photo.jpg?v=1793583667&width=1200'},
+  {id:'oval4',   name:'4.00ct Oval Lab-Grown Diamond Ring', meta:'14K White Gold · E / VVS2 · IGI Certified', price:3850, cat:'engagement', img:'assets/ow-hero.jpg'},
+  {id:'round3',  name:'3.00ct Round Lab-Grown Diamond Ring', meta:'14K White Gold · F / VVS2 · IGI Certified', price:2990, cat:'engagement', img:'assets/ow-round3.jpg'},
+  {id:'marq467', name:'4.67ct Marquise Lab-Grown Engagement Ring', meta:'14K Gold · IGI Certified', price:4480, cat:'engagement', img:'assets/ow-marquise.jpg'},
+  {id:'oval6',   name:'6.00ct Oval Lab-Grown Diamond Ring', meta:'14K Yellow Gold · IGI Certified', price:6450, cat:'engagement', img:'assets/ow-oval6.jpg'},
   {id:'oval4wg', name:'4.00ct Oval Lab-Grown Ring', meta:'14K White Gold · IGI Certified', price:3690, cat:'engagement', img:CDN+'collections/s-l1600_5ed9fcc8-89cf-4a73-b3d8-aa69561003e1.webp?v=1793158907&width=1200'},
-  {id:'eternity',name:'Lab-Grown Half Eternity Band', meta:'14K Yellow Gold', price:1150, cat:'wedding', img:CDN+'files/23432-photo-1.jpg?v=1795829766&width=1200'},
-  {id:'grooved', name:'Grooved Wedding Band', meta:'14K Yellow Gold', price:740, cat:'wedding', img:CDN+'files/Aurevia-Reel-Grooved-Band-cover.jpg?v=1794507641&width=1200'},
+  {id:'eternity',name:'Lab-Grown Half Eternity Band', meta:'14K Yellow Gold', price:1150, cat:'wedding', img:'assets/ow-eternity.jpg'},
+  {id:'grooved', name:'Grooved Wedding Band', meta:'14K Yellow Gold', price:740, cat:'wedding', img:'assets/ow-grooved.jpg'},
   {id:'studs1',  name:'1.00ct Lab-Grown Diamond Stud Earrings', meta:'14K White Gold · IGI Certified', price:690, cat:'fine', img:CDN+'files/media-generation-wg-front-0-92000638-5e5f-421e-880b-e789914a5cdf.jpg?v=1795045447&width=1200'},
   {id:'station', name:'Multi-Gem Station Bracelet', meta:'14K Yellow Gold', price:980, cat:'fine', img:CDN+'files/Aurevia-Reel-Multi-Gem-Station-Bracelet-cover.jpg?v=1794507769&width=1200'},
   {id:'cocktail',name:'Three-Stone Cocktail Ring', meta:'14K Yellow Gold · High Jewelry', price:1890, cat:'fine', img:CDN+'files/Aurevia-Reel-Three-Stone-Cocktail-Ring-cover.jpg?v=1794507505&width=1200'},

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurevia Fine Jewelry — Emerald Edition</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0C2B20;--emdeep:#071E16;--ink:#1E2B25;--mut:#4A5A52;--soft:#8A938E;--red:#C2252F;--gold:#B98F2E;--goldlt:#E8C45A;--cream:#FBF5EF;--ow:#F7F4EF;--line:#E5D9C9}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,sans-serif;color:var(--ink);background:#fff}
+a{text-decoration:none;color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h2.serif{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;margin:0 0 30px;text-align:center}
+.kick{font-size:12px;font-weight:600;letter-spacing:3px;color:var(--gold);text-align:center;margin:0 0 10px}
+/* announce + header */
+.announce{background:var(--emdeep);color:#EAF4EE;text-align:center;padding:9px 16px;font-size:11.5px;font-weight:600;letter-spacing:1px}
+.promo{background:var(--red);color:#fff;text-align:center;padding:9px 16px;font-size:12.5px;font-weight:600}
+header{background:#fff;border-bottom:1px solid #ECE7DF}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}
+.hrow img.logo{height:54px;width:auto}
+.icons{display:flex;gap:16px;align-items:center}
+.icons svg{display:block}
+.navlinks{display:none}
+.burger{background:none;border:1.5px solid var(--ink);border-radius:8px;padding:7px 9px;display:inline-flex;cursor:pointer}
+nav.mobile{display:none;flex-direction:column;background:#fff;border-top:1px solid #ECE7DF}
+nav.mobile a{padding:13px 22px;font-size:13px;font-weight:600;letter-spacing:1.4px;border-bottom:1px solid #F4EFE8}
+nav.mobile.open{display:flex}
+.deals{color:var(--red)!important}
+/* hero */
+.hero{position:relative;background:#06130E;overflow:hidden}
+.hero video{width:100%;height:72vh;min-height:420px;object-fit:cover;opacity:.85}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,19,14,.25),rgba(6,19,14,.72) 78%)}
+.hero .inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 22px 52px}
+.hero .kick{color:var(--goldlt)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1.05;font-weight:500;color:#fff;margin:0;letter-spacing:1px}
+.hero p{color:#DCEBE2;font-size:15px;margin:14px 0 24px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-outline{border:1.5px solid #fff;color:#fff;padding:13px 22px;font-size:12.5px;font-weight:600;letter-spacing:1.6px}
+.btn-red{background:var(--red);color:#fff;padding:13px 22px;font-size:12.5px;font-weight:600;letter-spacing:1.6px}
+/* shapes */
+.shapes{padding:64px 0;border-top:1px solid #F0EBE3;text-align:center}
+.bigring{width:300px;height:300px;object-fit:cover;margin:0 auto 34px;mix-blend-mode:multiply}
+.shaperow{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 10px;max-width:420px;margin:0 auto;justify-items:center}
+.shaperow a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.shaperow img{width:72px;height:72px}
+.shaperow a.active{color:var(--ink);font-weight:600}
+.shaperow a.active span{border-bottom:2.5px solid var(--gold);padding-bottom:4px}
+.note{font-size:12.5px;color:var(--soft);margin:30px 16px 0}
+/* carousels */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 72%;max-width:250px;scroll-snap-align:center;text-align:center;color:var(--ink)}
+.card .ph{background:var(--ow);margin-bottom:14px}
+.card img{width:100%;height:230px;object-fit:cover;mix-blend-mode:multiply}
+.card b{display:block;font-size:12px;font-weight:600;letter-spacing:1.5px;line-height:1.7}
+.card i{display:block;font-style:normal;margin-top:5px;font-size:12.5px;color:var(--soft)}
+.sec{padding:64px 0}
+.sec.cream{background:#FAF7F2}
+.sec.creamer{background:var(--cream)}
+/* featured */
+.feat{display:flex;flex-direction:column;gap:34px;padding:0 20px}
+.featlogos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 14px;align-items:center;text-align:center;color:#C4BEB4}
+.certs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 26px;font-size:11.5px;font-weight:600;letter-spacing:1.4px;color:var(--mut);border-top:1px solid #F0EBE3;padding:24px 20px 0;margin-top:30px}
+/* gallery */
+.gal{background:var(--em);color:#EAF4EE;padding:60px 0}
+.gal h2{color:#fff}
+.galgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:26px}
+.galgrid img{width:100%;height:120px;object-fit:cover}
+.galbar{display:flex;flex-direction:column;gap:14px;align-items:center;padding:0 20px;text-align:center}
+.addbtn{background:#fff;color:#123B2C;padding:12px 22px;border-radius:999px;font-size:13.5px;font-weight:600}
+/* split sections */
+.split{display:flex;flex-direction:column;gap:26px;padding:0 20px}
+.split h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin:0 0 12px}
+.split p{font-size:14.5px;line-height:1.75;color:var(--mut);margin:0 0 14px}
+.pill{display:inline-block;border:1.5px solid var(--ink);padding:12px 26px;border-radius:999px;font-size:13px;font-weight:600}
+.filmbox{position:relative;background:#06130E;border-radius:8px;overflow:hidden}
+.filmbox video{width:100%;height:320px;object-fit:cover}
+/* reviews */
+.gbar{background:#F7F7F7;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;margin:0 20px 20px}
+.stars{color:#F5B50A;letter-spacing:2px;font-size:18px}
+.gcards{display:flex;gap:16px;overflow-x:auto;padding:4px 20px 14px;scroll-snap-type:x mandatory}
+.gcard{flex:0 0 78%;max-width:300px;scroll-snap-align:center;background:#F7F7F7;border-radius:8px;padding:26px 22px;text-align:center}
+.gava{width:48px;height:48px;border-radius:999px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.gcard p.t{font-size:13px;line-height:1.7;color:var(--soft);font-style:italic;margin:10px 0 0}
+.wreview{background:var(--red);color:#fff;padding:12px 22px;border-radius:6px;font-size:12.5px;font-weight:600;letter-spacing:1px}
+/* ig */
+.igrail{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 14px;scroll-snap-type:x mandatory}
+.igtile{position:relative;flex:0 0 62%;max-width:230px;border-radius:8px;overflow:hidden;scroll-snap-align:center}
+.igtile img,.igtile video{width:100%;height:330px;object-fit:cover}
+.igtile .ply{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,19,14,.22);color:#fff}
+.ply span{width:48px;height:48px;border:2px solid #fff;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
+/* ritani rows */
+.rrows{margin:0 20px}
+.rrow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #EFE6DA;padding:20px;color:var(--ink)}
+.rrow + .rrow{border-top:none}
+.rrow .big{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;flex:1}
+.rrow .de{display:none}
+.lrow{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding:20px 4px;color:var(--ink);margin:0 20px}
+.lrow .tag{font-size:10.5px;font-weight:600;letter-spacing:2.5px;color:#A58A5C;flex:0 0 92px}
+.lrow .big{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;flex:1}
+/* faq */
+details{border-top:1px solid var(--line);margin:0 20px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{padding:18px 4px;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"⌄";color:#A58A5C}
+details[open] summary::after{content:"⌃"}
+details p{font-size:13.5px;line-height:1.7;color:var(--mut);margin:0 4px 18px}
+/* footer */
+footer{background:#F4F1EC;padding:50px 0 28px;margin-top:64px}
+.fcols{display:flex;flex-direction:column;gap:34px;padding:0 20px}
+.fcols img{height:120px;width:auto;margin-bottom:10px}
+.fcols a{display:block;font-size:14px;padding:5px 0}
+.fsign{border-bottom:1.5px solid var(--ink);max-width:320px;padding-bottom:8px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--soft);margin-top:8px}
+.social{display:flex;gap:10px;margin-top:16px}
+.social span{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600}
+.legal{border-top:1px solid #DFD8CD;margin:36px 20px 0;padding-top:16px;font-size:11.5px;color:var(--soft)}
+/* desktop */
+@media(min-width:900px){
+  .hrow{padding:16px 40px;display:grid;grid-template-columns:auto 1fr auto}
+  .burger{display:none}
+  .navlinks{display:flex;gap:26px;justify-content:center;font-size:12.5px;font-weight:600;letter-spacing:1.4px}
+  nav.mobile{display:none!important}
+  .hero h1{font-size:72px}
+  .hero video{height:82vh}
+  .shaperow{display:flex;max-width:none;justify-content:center;gap:40px}
+  .shaperow img{width:92px;height:92px}
+  .bigring{width:380px;height:380px}
+  .rail{flex-wrap:nowrap;justify-content:center;overflow:visible;padding:4px 40px}
+  .card{flex:1 1 0;max-width:236px}
+  .feat{flex-direction:row;align-items:center;gap:60px;max-width:1240px;margin:0 auto}
+  .feat>div{flex:1}
+  .galgrid{grid-template-columns:repeat(6,1fr)}
+  .galgrid img{height:190px}
+  .galbar{flex-direction:row;justify-content:space-between;text-align:left}
+  .split{flex-direction:row;align-items:center;gap:56px;max-width:1240px;margin:0 auto}
+  .split>div{flex:1}
+  .split.rev{flex-direction:row-reverse}
+  .filmbox video{height:460px}
+  .gbar{flex-direction:row;justify-content:space-between;max-width:1200px;margin:0 auto 24px}
+  .gcards{justify-content:center;overflow:visible}
+  .igrail{justify-content:center;overflow:visible}
+  .rrows,.lrow,details{max-width:1100px;margin-left:auto;margin-right:auto}
+  .rrow .big{font-size:32px;flex:0 0 320px}
+  .rrow .de{display:block;flex:1;font-size:14.5px;color:var(--mut)}
+  .lrow .big{font-size:28px}
+  .fcols{flex-direction:row;justify-content:space-between;max-width:1240px;margin:0 auto}
+  h2.serif{font-size:46px}
+}
+</style>
+</head>
+<body>
+<div class="announce">THE AUREVIA HOLIDAY EVENT IS ON · COMPLIMENTARY INSURED SHIPPING ACROSS CALIFORNIA</div>
+<header>
+<div class="hrow">
+<button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#1E2B25" stroke-width="2" fill="none"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a href="emerald.html" style="justify-self:center"><img class="logo" src="assets/logo-emerald-nav.png" alt="Aurevia Fine Jewelry"></a>
+<div class="navlinks">
+<a href="shop.html?cat=loose">DIAMONDS</a>
+<a href="shop.html?cat=loose">LAB DIAMONDS</a>
+<a href="shop.html?cat=engagement">ENGAGEMENT RINGS</a>
+<a href="shop.html?cat=wedding">WEDDING RINGS</a>
+<a href="shop.html?cat=fine">JEWELRY</a>
+<a href="shop.html" class="deals">DEALS</a>
+<a href="#learn">EDUCATION</a>
+</div>
+<div class="icons">
+<a href="shop.html" aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E2B25" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a href="cart.html" aria-label="Bag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E2B25" stroke-width="1.8"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg></a>
+</div>
+</div>
+<nav class="mobile" id="mnav">
+<a href="shop.html?cat=loose">DIAMONDS</a>
+<a href="shop.html?cat=loose">LAB DIAMONDS</a>
+<a href="shop.html?cat=engagement">ENGAGEMENT RINGS</a>
+<a href="shop.html?cat=wedding">WEDDING RINGS</a>
+<a href="shop.html?cat=fine">JEWELRY</a>
+<a href="shop.html" class="deals">DEALS</a>
+<a href="#learn">EDUCATION</a>
+</nav>
+</header>
+<div class="promo">🎁 DON'T WAIT! Order engagement rings now for a Christmas proposal →</div>
+
+<!-- HERO -->
+<section class="hero">
+<video autoplay muted loop playsinline poster="assets/poster-proposal.jpg"><source src="assets/film-proposal.mp4" type="video/mp4"></video>
+<div class="shade"></div>
+<div class="inner">
+<p class="kick">THE AUREVIA FILM</p>
+<h1>HOLIDAY<br>DIAMOND SALE</h1>
+<p>Lab-grown or natural, you choose. Made to order in California.</p>
+<div class="btnrow">
+<a class="btn-outline" href="shop.html?cat=engagement">SHOP ENGAGEMENT RINGS ⟶</a>
+<a class="btn-red" href="shop.html?cat=fine">SHOP HOLIDAY GIFTS</a>
+</div>
+</div>
+</section>
+
+<!-- SHAPES -->
+<section class="shapes">
+<h2 class="serif">Shop Diamonds by Shape</h2>
+<img class="bigring" id="shapering" src="assets/ow-round3.jpg" alt="Lab-grown diamond ring">
+<div class="shaperow" id="shaperow">
+<a href="#shapering" data-s="oval"><img src="assets/shape-oval.png" alt="Oval">Oval</a>
+<a href="#shapering" data-s="emerald"><img src="assets/shape-emerald.png" alt="Emerald">Emerald</a>
+<a href="#shapering" data-s="cushion"><img src="assets/shape-cushion.png" alt="Cushion">Cushion</a>
+<a href="#shapering" data-s="pear"><img src="assets/shape-pear.png" alt="Pear">Pear</a>
+<a href="#shapering" data-s="round" class="active"><img src="assets/shape-round.png" alt="Round"><span>Round</span></a>
+<a href="#shapering" data-s="radiant"><img src="assets/shape-radiant.png" alt="Radiant">Radiant</a>
+<a href="#shapering" data-s="marquise"><img src="assets/shape-marquise.png" alt="Marquise">Marquise</a>
+<a href="#shapering" data-s="heart"><img src="assets/shape-heart.png" alt="Heart">Heart</a>
+<a href="#shapering" data-s="princess"><img src="assets/shape-princess.png" alt="Princess">Princess</a>
+</div>
+<p class="note">Select a shape to preview your diamond.</p>
+</section>
+
+<!-- LAB GROWN STYLES -->
+<section class="sec cream">
+<h2 class="serif">Lab-Grown Engagement Ring Styles</h2>
+<div class="rail">
+<a class="card" href="product.html?id=oval6"><span class="ph"><img src="assets/ow-oval6.jpg" alt="6ct oval ring"></span><b>6.03 CT OVAL<br>LAB-GROWN RING</b><i>$6,450</i></a>
+<a class="card" href="product.html?id=round3"><span class="ph"><img src="assets/ow-round3.jpg" alt="3ct round ring"></span><b>3.01 CT ROUND<br>HIDDEN HALO</b><i>$2,990</i></a>
+<a class="card" href="product.html?id=marq467"><span class="ph"><img src="assets/ow-marquise.jpg" alt="Marquise ring"></span><b>MARQUISE<br>SOLITAIRE</b><i>$4,480</i></a>
+<a class="card" href="product.html?id=eternity"><span class="ph"><img src="assets/ow-eternity.jpg" alt="Eternity band"></span><b>DIAMOND<br>ETERNITY BAND</b><i>$1,150</i></a>
+<a class="card" href="shop.html?cat=loose"><span class="ph"><img src="assets/ow-loose.jpg" alt="Loose diamonds"></span><b>START WITH A<br>LOOSE DIAMOND</b><i>24–48hr CA delivery</i></a>
+</div>
+</section>
+
+<!-- WHITE GOLD -->
+<section class="sec">
+<h2 class="serif">White Gold Engagement Rings</h2>
+<div class="rail">
+<a class="card" href="product.html?id=round3"><span class="ph"><img src="assets/ow-round3.jpg" alt=""></span><b>14K WHITE GOLD<br>ROUND BRILLIANT</b></a>
+<a class="card" href="product.html?id=oval4"><span class="ph"><img src="assets/ow-hero.jpg" alt=""></span><b>14K WHITE GOLD<br>4.00 CT OVAL</b></a>
+<a class="card" href="product.html?id=marq467"><span class="ph"><img src="assets/ow-marquise.jpg" alt=""></span><b>14K WHITE GOLD<br>MARQUISE</b></a>
+<a class="card" href="product.html?id=eternity"><span class="ph"><img src="assets/ow-eternity.jpg" alt=""></span><b>14K WHITE GOLD<br>ETERNITY BAND</b></a>
+</div>
+</section>
+
+<!-- YELLOW GOLD -->
+<section class="sec cream">
+<h2 class="serif">Yellow Gold Engagement Rings</h2>
+<div class="rail">
+<a class="card" href="product.html?id=oval6"><span class="ph"><img src="assets/ow-oval6.jpg" alt=""></span><b>14K YELLOW GOLD<br>6.03 CT OVAL</b></a>
+<a class="card" href="product.html?id=grooved"><span class="ph"><img src="assets/ow-grooved.jpg" alt=""></span><b>14K YELLOW GOLD<br>GROOVED BAND</b></a>
+<a class="card" href="product.html?id=eternity"><span class="ph"><img src="assets/ow-eternity.jpg" alt=""></span><b>14K YELLOW GOLD<br>HALF ETERNITY</b></a>
+<a class="card" href="product.html?id=station"><span class="ph"><img src="assets/ow-loose.jpg" alt=""></span><b>14K YELLOW GOLD<br>STATION BRACELET</b></a>
+</div>
+</section>
+
+<!-- FEATURED IN -->
+<section class="sec">
+<div class="feat">
+<div>
+<h2 class="serif" style="text-align:left;margin-bottom:12px">AS FEATURED IN</h2>
+<p style="font-size:14.5px;line-height:1.7;color:var(--mut);margin:0">As seen in prominent media outlets, endorsed by top platforms, and celebrated for outstanding quality.</p>
+</div>
+<div class="featlogos">
+<p style="margin:0;font-size:20px;font-weight:600">NBC</p>
+<p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:20px">This is LA</p>
+<p style="margin:0;font-size:14px;letter-spacing:2px">WEDDINGWIRE</p>
+<p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px">the knot</p>
+<p style="margin:0;font-size:16px;font-weight:600">TELEMUNDO</p>
+<p style="margin:0;font-size:18px;font-weight:600">BuzzFeed</p>
+</div>
+</div>
+<div class="certs"><span>◆ IGI CERTIFIED</span><span>◆ GIA CERTIFIED</span><span>◆ 30-DAY RETURNS</span><span>◆ PRICE-MATCH</span><span>◆ INSURED SHIPPING</span></div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="gal">
+<h2 class="serif">PHOTOS FROM OUR COMMUNITY</h2>
+<div class="wrap">
+<div class="galbar">
+<p style="margin:0;font-size:14.5px;color:#DCEBE2">Upload your photo or tag us at <b>#Aurevia</b> to be featured in our gallery!</p>
+<a class="addbtn" href="#">📷 Add Your Photos</a>
+</div>
+<div class="galgrid">
+<img src="assets/ow-marquise.jpg" alt=""><img src="assets/ow-hero.jpg" alt=""><img src="assets/ow-round3.jpg" alt=""><img src="assets/ow-eternity.jpg" alt=""><img src="assets/ow-oval6.jpg" alt=""><img src="assets/ow-grooved.jpg" alt="">
+</div>
+<p style="text-align:center;font-size:12px;color:#9FC2B0;margin:20px 0 0">Customer gallery populates from tagged posts after launch</p>
+</div>
+</section>
+
+<!-- CUSTOM DESIGN -->
+<section class="sec">
+<h2 class="serif" style="letter-spacing:5px;font-family:Inter;font-weight:400;font-size:30px">CUSTOM DESIGN</h2>
+<div class="split">
+<div><img src="assets/ow-loose.jpg" alt="Loose diamonds" style="width:100%"></div>
+<div>
+<h3>Let's Create Your Idea</h3>
+<p>Bring a sketch, a photo, or just a feeling. Our jewelers turn your idea into a one-of-a-kind piece — you pick the stone from 175,000+ certified diamonds, we design, cast, and hand-set it to order.</p>
+<a class="pill" href="shop.html?cat=loose">Start a Custom Design</a>
+</div>
+</div>
+</section>
+
+<!-- HANDCRAFTED -->
+<section class="sec creamer">
+<div class="split rev">
+<div class="filmbox">
+<video autoplay muted loop playsinline poster="assets/poster-craft.jpg"><source src="assets/film-craft.mp4" type="video/mp4"></video>
+</div>
+<div>
+<h3>Handcrafted for California</h3>
+<p>At <b>Aurevia</b>, true luxury begins with exceptional craftsmanship. Every piece is <b>made to order in California</b>, where our jewelers oversee the entire process from start to finish.</p>
+<p>From precise casting to hand-setting IGI &amp; GIA certified stones and final inspection, we maintain complete quality control — and deliver loose diamonds across California in 24–48 hours, fully insured.</p>
+<a class="pill" href="shop.html">Shop now</a>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec">
+<h2 class="serif">What our customers say</h2>
+<div class="gbar">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center">
+<b style="font-size:19px">Google</b><span style="font-size:15px">Rating</span>
+<b style="font-size:20px">4.9</b><span class="stars">★★★★★</span>
+<span style="font-size:12.5px;color:var(--soft)">Verified reviews</span>
+</div>
+<a class="wreview" href="#">WRITE A REVIEW</a>
+</div>
+<div class="gcards">
+<div class="gcard"><span class="gava" style="background:#123B2C">A</span><p style="margin:10px 0 4px;font-weight:600;font-size:14px">Verified Customer</p><span class="stars" style="font-size:15px">★★★★★</span><p class="t">Live Google reviews stream here automatically through the reviews widget once connected.</p></div>
+<div class="gcard"><span class="gava" style="background:#7E1B24">M</span><p style="margin:10px 0 4px;font-weight:600;font-size:14px">Verified Customer</p><span class="stars" style="font-size:15px">★★★★★</span><p class="t">Each card shows the reviewer's name, photo, rating, and review exactly as posted on Google.</p></div>
+<div class="gcard"><span class="gava" style="background:#B98F2E">S</span><p style="margin:10px 0 4px;font-weight:600;font-size:14px">Verified Customer</p><span class="stars" style="font-size:15px">★★★★★</span><p class="t">"Posted on Google" attribution and carousel controls match the final build.</p></div>
+</div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="sec cream">
+<h2 class="serif">Follow @aureviafinejewelry</h2>
+<p style="text-align:center;font-size:14px;color:var(--mut);margin:-16px 20px 26px">Ring reveals, behind-the-bench, and real proposals from our Instagram</p>
+<div class="igrail">
+<span class="igtile"><video autoplay muted loop playsinline><source src="assets/film-macro.mp4" type="video/mp4"></video></span>
+<span class="igtile"><img src="assets/ow-hero.jpg" alt=""><span class="ply"><span>▶</span></span></span>
+<span class="igtile"><img src="assets/ow-marquise.jpg" alt=""><span class="ply"><span>▶</span></span></span>
+<span class="igtile"><img src="assets/ow-eternity.jpg" alt=""><span class="ply"><span>▶</span></span></span>
+</div>
+<p style="text-align:center;margin:24px 0 0"><a href="#" style="color:#123B2C;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:4px">View on Instagram →</a></p>
+</section>
+
+<!-- EXPLORE -->
+<section class="sec creamer">
+<p class="kick">SHOP</p>
+<h2 class="serif">Explore our world.</h2>
+<div class="rrows">
+<a class="rrow" href="shop.html?cat=engagement"><span class="big">Engagement Rings</span><span class="de">Handcrafted settings designed for your diamond.</span><span>→</span></a>
+<a class="rrow" href="shop.html?cat=loose"><span class="big">Loose Diamonds</span><span class="de">Compare, filter, and choose with full transparency — 24–48 hr CA delivery.</span><span>→</span></a>
+<a class="rrow" href="shop.html?cat=fine"><span class="big">Diamond Jewelry</span><span class="de">Necklaces, earrings, and bracelets crafted to last.</span><span>→</span></a>
+</div>
+</section>
+
+<!-- LEARN -->
+<section class="sec creamer" id="learn" style="padding-top:0">
+<p class="kick" style="text-align:left;margin-left:20px">LEARN</p>
+<h2 class="serif" style="text-align:left;margin-left:20px">Confidence starts <em>with clarity.</em></h2>
+<a class="lrow" href="#"><span class="tag">GUIDE</span><span class="big">How to Compare Diamonds</span><span>→</span></a>
+<a class="lrow" href="#"><span class="tag">COMPARISON</span><span class="big">Lab-Grown vs Natural Diamonds</span><span>→</span></a>
+<a class="lrow" href="#"><span class="tag">EDUCATION</span><span class="big">Understanding Certification</span><span>→</span></a>
+<a class="lrow" href="#" style="border-bottom:1px solid var(--line)"><span class="tag">TUTORIAL</span><span class="big">Designing Your Ring</span><span>→</span></a>
+</section>
+
+<!-- FAQ -->
+<section class="sec creamer" style="padding-top:0">
+<p class="kick">COMMON QUESTIONS</p>
+<h2 class="serif">Frequently Asked Questions</h2>
+<details><summary>Are Aurevia diamonds certified?</summary><p>Yes — every center stone is IGI or GIA certified, and the certificate ships with your piece.</p></details>
+<details><summary>What is the difference between lab-grown and natural diamonds?</summary><p>They are chemically and optically identical. Lab-grown diamonds are grown above ground, which makes them typically 60–80% less expensive for the same size and quality.</p></details>
+<details><summary>How fast is delivery in California?</summary><p>Loose diamonds are delivered across California in 24–48 hours, fully insured. Made-to-order settings ship in 2–3 weeks.</p></details>
+<details><summary>How do I measure my ring size?</summary><p>Use our free ring sizer, or visit any local jeweler for a quick fitting — we resize for free within 30 days.</p></details>
+<details><summary>Can I design my own engagement ring?</summary><p>Yes. Choose your diamond and setting with our ring builder, or start a fully custom design with our jewelers.</p></details>
+<details><summary>How long will my made-to-order piece take?</summary><p>Most made-to-order pieces are completed in 2–3 weeks, with rush options available for holidays.</p></details>
+<details><summary>What is your return and resizing policy?</summary><p>30-day returns and free first resizing on all rings.</p></details>
+</section>
+
+<footer>
+<div class="fcols">
+<div>
+<img src="assets/logo-emerald-nav.png" alt="Aurevia Fine Jewelry">
+<p style="margin:0 0 4px;font-weight:600;font-size:14.5px">The California Diamond Standard</p>
+<p style="margin:0 0 16px;font-size:13.5px;color:var(--mut)">Fremont, California</p>
+<a href="#">Contact Us</a>
+<a href="#">The Aurevia Difference</a>
+<a href="#">Our Services</a>
+<p style="margin:18px 0 0;font-weight:600;font-size:14px">Sign up for exclusive offers and news</p>
+<div class="fsign">Enter Your Email<span style="color:var(--ink);font-weight:600">Sign Up</span></div>
+<div class="social"><span>f</span><span>IG</span><span>in</span></div>
+</div>
+<div>
+<a href="#">Diamond Price Transparency</a>
+<a href="#">Current Offers</a>
+<a href="shop.html?cat=loose">Diamond Inventory</a>
+<a href="#">Free Virtual Preview</a>
+<a href="#">Returns and Exchanges</a>
+<a href="#">Jewelry Insurance</a>
+<a href="#">Aurevia Reviews</a>
+<a href="#">Frequently Asked Questions</a>
+</div>
+<div>
+<a href="#">Terms and Conditions</a>
+<a href="#">Privacy Policy</a>
+<a href="#">California Privacy Policy</a>
+<a href="#">Copyright Notice</a>
+<a href="#">SMS Terms Of Service</a>
+<a href="#">Accessibility Statement</a>
+<a href="#">Sitemap</a>
+<a href="#">Cookie Settings</a>
+</div>
+</div>
+<p class="legal">© Aurevia Fine Jewelry · California · IGI &amp; GIA certified lab-grown and natural diamonds · Design prototype for review — pricing shown is sample data; no real orders or payments are processed.</p>
+</footer>
+
+<script>
+localStorage.setItem('av_theme','emerald');
+const RINGMAP = {round:'assets/ow-round3.jpg', oval:'assets/ow-hero.jpg', marquise:'assets/ow-marquise.jpg'};
+document.querySelectorAll('#shaperow a').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelectorAll('#shaperow a').forEach(x=>{x.classList.remove('active'); const sp=x.querySelector('span'); if(sp) sp.replaceWith(document.createTextNode(sp.textContent));});
+    a.classList.add('active');
+    const label=a.lastChild; const sp=document.createElement('span'); sp.textContent=label.textContent; a.replaceChild(sp,label);
+    const s=a.dataset.s;
+    document.getElementById('shapering').src = RINGMAP[s] || ('assets/shape-'+s+'.png');
+  });
+});
+</script>
+</body>
+</html>
