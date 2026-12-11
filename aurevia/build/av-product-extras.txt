@@ -138,7 +138,7 @@ var AVX_RING={ {%- for v in product.variants -%}"{{ v.id }}":"{{ v.title | escap
     var t=document.getElementById('avx-eng-text'), pv=document.getElementById('avx-eng-prev'), n=document.getElementById('avx-eng-n');
     var pe=document.getElementById('avx-p-eng'), pf=document.getElementById('avx-p-font'), font='Script';
     var fam={Script:"'Brush Script MT','Segoe Script',cursive",Classic:"Georgia,'Times New Roman',serif",Block:"Arial,Helvetica,sans-serif"};
-    function bind(){ var f=form(); if(f&&f.id){ pe.setAttribute('form',f.id); pf.setAttribute('form',f.id); } else if(f&&!f.id){ f.id='avx-product-form'; bind(); } }
+    function bind(){ var f=form(); if(!f){ return; } var fid=f.getAttribute('id'); if(!fid){ fid='avx-product-form'; f.setAttribute('id',fid); } pe.setAttribute('form',fid); pf.setAttribute('form',fid); }
     function sync(){ var v=t.value.trim(); n.textContent=t.value.length; pv.textContent=v||'Your message here'; pv.style.opacity=v?1:.55; pv.style.fontFamily=fam[font]; pv.style.textTransform=font==='Block'?'uppercase':'none'; pe.value=v; pf.value=v?font:''; }
     eng.querySelectorAll('.avx-fonts button').forEach(function(b){ b.addEventListener('click',function(){ font=b.dataset.font; eng.querySelectorAll('.avx-fonts button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); sync(); }); });
     var f0=form(); if(f0&&f0.parentNode){ eng.style.padding='0'; eng.style.margin='14px 0'; f0.parentNode.insertBefore(eng,f0); }
