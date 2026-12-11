@@ -1,0 +1,166 @@
+{%- comment -%}
+  Aurevia product extras: engraving, matching bands, insured shipping, Jewelers Mutual.
+  Rendered from a custom-liquid section on the product template.
+{%- endcomment -%}
+{%- liquid
+  assign is_ring = false
+  assign is_eng = false
+  for c in product.collections
+    if c.handle contains 'engagement'
+      assign is_ring = true
+      assign is_eng = true
+    endif
+    if c.handle contains 'wedding' or c.handle contains 'band'
+      assign is_ring = true
+    endif
+  endfor
+  assign pt = product.type | downcase
+  if pt contains 'ring' or pt contains 'band'
+    assign is_ring = true
+  endif
+  if pt contains 'engagement'
+    assign is_eng = true
+  endif
+  assign jm_url = settings.av_jm_url | default: 'https://www.jewelersmutual.com/jewelry-insurance'
+-%}
+
+<style>
+  .avx{max-width:1200px;margin:0 auto;padding:8px 22px 40px;font-size:15px;color:#183E40}
+  .avx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .avx-card{background:#FAF7F2;border:1px solid #E6DED2;border-radius:14px;padding:20px 22px}
+  .avx-card h3{font-size:17px;margin:0 0 8px;letter-spacing:.3px}
+  .avx-card p{margin:0 0 10px;line-height:1.6;font-size:14.5px}
+  .avx-ico{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#183E40;align-items:center;justify-content:center;margin-right:10px;flex:0 0 38px}
+  .avx-row{display:flex;align-items:flex-start;gap:4px;margin-bottom:10px}
+  .avx-btn{display:inline-block;background:#9E1B32;color:#fff !important;text-decoration:none;border:0;cursor:pointer;padding:12px 26px;border-radius:999px;font-size:13.5px;letter-spacing:.6px;font-weight:700}
+  .avx-btn--ghost{background:transparent;color:#183E40 !important;border:1.5px solid #183E40}
+  .avx-eng{margin:0 0 18px}
+  .avx-eng label{font-weight:600;font-size:14px}
+  .avx-eng input[type=text]{width:100%;padding:12px 14px;border:1px solid #CFC6B8;border-radius:10px;font-size:15px;margin-top:6px;background:#fff}
+  .avx-fonts{display:flex;gap:8px;margin:10px 0}
+  .avx-fonts button{flex:1;padding:9px;border:1px solid #CFC6B8;background:#fff;border-radius:8px;cursor:pointer;font-size:14px}
+  .avx-fonts button[aria-pressed=true]{border-color:#183E40;box-shadow:0 0 0 1.5px #183E40}
+  .avx-prev{position:relative;height:120px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#d9c7a0,#f3ead8 60%,#fbf7ef);display:flex;align-items:center;justify-content:center}
+  .avx-prev::before{content:"";position:absolute;left:6%;right:6%;top:30%;bottom:30%;border-radius:50%;border:10px solid rgba(185,143,46,.55);box-shadow:inset 0 2px 6px rgba(0,0,0,.18)}
+  .avx-prev span{position:relative;font-size:24px;color:#5b4a26;text-shadow:0 1px 0 rgba(255,255,255,.6);max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .avx-count{font-size:12.5px;opacity:.7;text-align:right;margin-top:4px}
+  .avx-bands{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:12px}
+  .avx-band{background:#fff;border:1px solid #E6DED2;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:14px}
+  .avx-band img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .avx-band h4{font-size:14.5px;margin:10px 10px 4px}
+  .avx-band .p{font-size:14px;opacity:.8;margin-bottom:10px}
+  .avx-msg{font-size:13px;margin-top:8px;min-height:18px}
+  @media(max-width:749px){.avx{padding:4px 16px 30px}.avx-prev span{font-size:20px}}
+</style>
+
+{%- if is_ring -%}
+<div class="avx-eng avx" id="avx-eng" data-product-id="{{ product.id }}">
+  <div class="avx-card">
+    <h3>Complimentary Engraving</h3>
+    <p>Add a name, date or short message inside the band. Engraving is free and adds no time to your order.</p>
+    <label for="avx-eng-text">Your message <span style="font-weight:400;opacity:.7">(optional, up to 20 characters)</span></label>
+    <input type="text" id="avx-eng-text" maxlength="20" placeholder="e.g. Forever · 06.14.26" autocomplete="off">
+    <div class="avx-fonts" role="group" aria-label="Engraving style">
+      <button type="button" data-font="Script" aria-pressed="true" style="font-family:'Brush Script MT','Segoe Script',cursive">Script</button>
+      <button type="button" data-font="Classic" aria-pressed="false" style="font-family:Georgia,'Times New Roman',serif">Classic</button>
+      <button type="button" data-font="Block" aria-pressed="false" style="font-family:Arial,Helvetica,sans-serif;letter-spacing:1px">BLOCK</button>
+    </div>
+    <div class="avx-prev" aria-live="polite"><span id="avx-eng-prev" style="font-family:'Brush Script MT','Segoe Script',cursive">Your message here</span></div>
+    <div class="avx-count"><span id="avx-eng-n">0</span>/20</div>
+    <input type="hidden" name="properties[Engraving]" id="avx-p-eng" value="">
+    <input type="hidden" name="properties[Engraving style]" id="avx-p-font" value="">
+  </div>
+</div>
+{%- endif -%}
+
+{%- assign bands = product.metafields.custom.matching_bands.value -%}
+{%- if is_eng and bands != blank -%}
+<div class="avx" id="avx-match">
+  <h2 style="font-size:clamp(22px,2.6vw,30px);margin:10px 0 4px">Complete the Set: Matching Wedding Bands</h2>
+  <p style="margin:0;opacity:.8">Chosen to sit flush with this ring's shape, setting and metal.</p>
+  <div class="avx-bands">
+    {%- for b in bands -%}
+      {%- assign bv = b.selected_or_first_available_variant -%}
+      <div class="avx-band">
+        <a href="{{ b.url }}"><img src="{{ b.featured_image | image_url: width: 480 }}" alt="{{ b.title | escape }}" loading="lazy"></a>
+        <h4><a href="{{ b.url }}" style="color:inherit;text-decoration:none">{{ b.title }}</a></h4>
+        <div class="p">{{ bv.price | money }}</div>
+        {%- if bv.available -%}
+          <button type="button" class="avx-btn avx-both" data-band-variant="{{ bv.id }}" data-band-variants='{ {%- for v in b.variants -%}"{{ v.title | escape }}":{{ v.id }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }'>Add Ring + Band</button>
+        {%- else -%}
+          <a class="avx-btn avx-btn--ghost" href="{{ b.url }}">View Band</a>
+        {%- endif -%}
+        <div class="avx-msg" role="status"></div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+<div class="avx">
+  <div class="avx-grid">
+    <div class="avx-card">
+      <h3>Fully Insured Shipping</h3>
+      <div class="avx-row"><span class="avx-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><p>Every order ships free, insured for its full value from our door to yours.</p></div>
+      <div class="avx-row"><span class="avx-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></span><p>Discreet, tamper-evident packaging with an adult signature required at delivery.</p></div>
+      <div class="avx-row"><span class="avx-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><p>Tracked end to end, with 30-day returns.</p></div>
+    </div>
+    <div class="avx-card">
+      <h3>Protect It With Jewelers Mutual</h3>
+      <p>Jewelers Mutual has insured fine jewelry since 1913. Coverage includes loss, theft, damage and mysterious disappearance, with repairs or replacement handled by a jeweler you trust.</p>
+      <p>Get a free quote in about two minutes. After your purchase, we'll also email you a personal quote link.</p>
+      <a class="avx-btn" href="{{ jm_url }}" target="_blank" rel="noopener">Get a Free Quote</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var AVX_RING={ {%- for v in product.variants -%}"{{ v.id }}":"{{ v.title | escape }}"{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} };
+(function(){
+  function form(){ return document.querySelector('form[action*="/cart/add"]'); }
+  var SW={'14K White Gold':'#E9E8E4','18K White Gold':'#F3F2EE','14K Yellow Gold':'#E8C77E','18K Yellow Gold':'#D9AE55','14K Rose Gold':'#EDBBA6','18K Rose Gold':'#DE9E86','Platinum':'#D2D4D7'};
+  function swatches(){
+    var main=document.querySelector('main')||document;
+    main.querySelectorAll('label, button, span, [role=radio]').forEach(function(el){
+      if(el.dataset.avsw||el.closest('.avx')){ return; }
+      var t=(el.textContent||'').trim(); if(!SW[t]||el.children.length>1){ return; }
+      el.dataset.avsw='1';
+      var d=document.createElement('span');
+      d.setAttribute('aria-hidden','true');
+      d.style.cssText='display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-3px;border:1px solid rgba(0,0,0,.18);box-shadow:inset 0 1px 2px rgba(255,255,255,.7);background:linear-gradient(135deg,#fff 0%,'+SW[t]+' 45%,'+SW[t]+' 100%)';
+      el.insertBefore(d,el.firstChild);
+    });
+  }
+  swatches(); setTimeout(swatches,800);
+  new MutationObserver(function(){ swatches(); }).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
+  var eng=document.getElementById('avx-eng');
+  if(eng){
+    var t=document.getElementById('avx-eng-text'), pv=document.getElementById('avx-eng-prev'), n=document.getElementById('avx-eng-n');
+    var pe=document.getElementById('avx-p-eng'), pf=document.getElementById('avx-p-font'), font='Script';
+    var fam={Script:"'Brush Script MT','Segoe Script',cursive",Classic:"Georgia,'Times New Roman',serif",Block:"Arial,Helvetica,sans-serif"};
+    function bind(){ var f=form(); if(f&&f.id){ pe.setAttribute('form',f.id); pf.setAttribute('form',f.id); } else if(f&&!f.id){ f.id='avx-product-form'; bind(); } }
+    function sync(){ var v=t.value.trim(); n.textContent=t.value.length; pv.textContent=v||'Your message here'; pv.style.opacity=v?1:.55; pv.style.fontFamily=fam[font]; pv.style.textTransform=font==='Block'?'uppercase':'none'; pe.value=v; pf.value=v?font:''; }
+    eng.querySelectorAll('.avx-fonts button').forEach(function(b){ b.addEventListener('click',function(){ font=b.dataset.font; eng.querySelectorAll('.avx-fonts button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); sync(); }); });
+    var f0=form(); if(f0&&f0.parentNode){ eng.style.padding='0'; eng.style.margin='14px 0'; f0.parentNode.insertBefore(eng,f0); }
+    t.addEventListener('input',sync); bind(); sync();
+    setTimeout(bind,1500);
+  }
+  document.querySelectorAll('.avx-both').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=form(), msg=btn.parentNode.querySelector('.avx-msg');
+      var ringId=f?(new FormData(f).get('id')):null;
+      var bandId=Number(btn.dataset.bandVariant);
+      try{ var bm=JSON.parse(btn.dataset.bandVariants||'{}'); var rt=AVX_RING[String(ringId)]; if(rt&&bm[rt]){ bandId=bm[rt]; } }catch(e){}
+      if(!ringId){ msg.textContent='Please choose ring options first.'; return; }
+      var props={}; var e=document.getElementById('avx-p-eng');
+      if(e&&e.value){ props['Engraving']=e.value; props['Engraving style']=document.getElementById('avx-p-font').value; }
+      btn.disabled=true; msg.textContent='Adding…';
+      fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:Number(ringId),quantity:1,properties:props},{id:bandId,quantity:1}]})})
+        .then(function(r){ if(!r.ok){ throw r; } return r.json(); })
+        .then(function(){ msg.innerHTML='Added. <a href="/cart" style="color:#9E1B32">View cart</a>'; document.dispatchEvent(new CustomEvent('cart:refresh')); })
+        .catch(function(){ msg.textContent='Could not add both. Please try again.'; })
+        .finally(function(){ btn.disabled=false; });
+    });
+  });
+})();
+</script>
