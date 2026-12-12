@@ -1,0 +1,44 @@
+// Run in an admin tab where window.__gqlw (write-scoped Admin GraphQL) is set.
+// Attaches the white / yellow / rose photo to each metal variant so the product
+// photo swaps when a shopper picks a metal (Blue Nile style).
+(async () => {
+  const BASE = 'https://chicagotechsolution.github.io/designs.chicagotechsolution.com/aurevia/assets/';
+  // existing photo per product = its photographed metal; new photos for the others
+  const plan = {
+    '3ct-round-lab-grown-ring':           { white: null, yellow: 'metal-round-yellow.jpg',    rose: 'metal-round-rose.jpg' },
+    '4ct-oval-lab-grown-ring':            { white: null, yellow: 'metal-oval4-yellow.jpg',    rose: 'metal-oval4-rose.jpg' },
+    '4-67ct-marquise-lab-grown-ring':     { white: null, yellow: 'metal-marquise-yellow.jpg', rose: 'metal-marquise-rose.jpg' },
+    '4ct-oval-lab-grown-ring-white-gold': { white: null, yellow: 'metal-oval4wg-yellow.jpg',  rose: 'metal-oval4wg-rose.jpg' },
+    '6ct-oval-lab-grown-ring':            { yellow: null, white: 'metal-oval6-white.jpg',     rose: 'metal-oval6-rose.jpg' },
+    'half-eternity-band':                 { yellow: null, white: 'metal-eternity-white.jpg',  rose: 'metal-eternity-rose.jpg' },
+    'grooved-wedding-band':               { yellow: null, white: 'metal-grooved-white.jpg',   rose: 'metal-grooved-rose.jpg' },
+  };
+  const colorOf = t => /Rose/.test(t) ? 'rose' : /Yellow/.test(t) ? 'yellow' : 'white'; // Platinum -> white
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const out = [];
+  for (const [handle, files] of Object.entries(plan)) {
+    const q = await window.__gqlw(`query($h:String!){ productByIdentifier(identifier:{handle:$h}){ id
+      media(first:1){ nodes{ id } } variants(first:20){ nodes{ id title } } } }`, { h: handle });
+    const p = q.data.productByIdentifier;
+    const mediaFor = { };
+    // the photographed metal keeps the current featured photo
+    for (const [c, f] of Object.entries(files)) if (!f) mediaFor[c] = p.media.nodes[0].id;
+    for (const [c, f] of Object.entries(files)) {
+      if (!f) continue;
+      const m = await window.__gqlw(`mutation($id:ID!,$media:[CreateMediaInput!]!){ productCreateMedia(productId:$id,media:$media){
+        media{ id } mediaUserErrors{ message } } }`, { id: p.id, media: [{ originalSource: BASE + f, mediaContentType: 'IMAGE', alt: c + ' gold' }] });
+      mediaFor[c] = m.data.productCreateMedia.media[0].id;
+    }
+    // wait for media to finish processing before linking to variants
+    for (let i = 0; i < 12; i++) {
+      const s = await window.__gqlw(`query($id:ID!){ product(id:$id){ media(first:20){ nodes{ id status } } } }`, { id: p.id });
+      if (s.data.product.media.nodes.every(n => n.status === 'READY')) break;
+      await sleep(5000);
+    }
+    const vm = p.variants.nodes.map(v => ({ variantId: v.id, mediaIds: [mediaFor[colorOf(v.title)]] }));
+    const a = await window.__gqlw(`mutation($pid:ID!,$vm:[ProductVariantAppendMediaInput!]!){ productVariantAppendMedia(productId:$pid,variantMedia:$vm){
+      userErrors{ field message } } }`, { pid: p.id, vm });
+    out.push(handle + ': ' + JSON.stringify(a.data ? a.data.productVariantAppendMedia.userErrors : a.errors).slice(0, 160));
+  }
+  window.__metalResult = out.join('\n');
+})();
