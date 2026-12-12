@@ -111,6 +111,12 @@
       <p>Get a free quote in about two minutes. After your purchase, we'll also email you a personal quote link.</p>
       <a class="avx-btn" href="{{ jm_url }}" target="_blank" rel="noopener">Get a Free Quote</a>
     </div>
+    <div class="avx-card">
+      <h3>See It Live on Video</h3>
+      <div class="avx-row"><span class="avx-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></span><p>Book a free 30-minute virtual appointment and see this piece up close with an Aurevia jeweler.</p></div>
+      <p>Monday to Saturday, 9am to 9pm Pacific. You'll get an instant email confirmation with your Google Meet link.</p>
+      <a class="avx-btn" href="/pages/book-a-virtual-appointment">Book a Virtual Appointment</a>
+    </div>
   </div>
 </div>
 
