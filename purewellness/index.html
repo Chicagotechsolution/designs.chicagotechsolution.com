@@ -40,7 +40,7 @@
     <p class="lead">One provider, double board certified in psychiatric and family care, who takes the time to listen and includes you in every decision about your treatment.</p>
     <div class="cta-row"><button type="button" class="btn btn-primary" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>Request an Appointment</button><a class="btn btn-ghost" href="tel:+16303876577"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.500 5.5a2 2 0 0 1 2-2z"/></svg>Call 630-387-6577</a></div>
   </div>
-  <figure class="hero-photo" style="margin:0"><img src="img/hero.jpg" alt="Yuliya Rashevska seated at her desk in the clinic" width="775" height="1165"><figcaption><b>Yuliya Rashevska, FNP-C, PMHNP-BC</b>Family and Psychiatric Mental Health Nurse Practitioner</figcaption></figure>
+  <figure class="hero-photo" style="margin:0"><img src="img/hero.jpg" alt="Yuliya Rashevska seated at the desk in her office" width="775" height="1165"><figcaption><b>Yuliya Rashevska, FNP-C, PMHNP-BC</b>Family and Psychiatric Mental Health Nurse Practitioner</figcaption></figure>
 </div></section>
 
 <div class="trust"><div class="wrap"><ul>
@@ -148,11 +148,31 @@
 <dialog id="book" aria-labelledby="bookt"><div class="dlg">
   <button class="x" type="button" aria-label="Close" data-close>×</button>
   <h2 id="bookt">Request an appointment</h2>
-  <p>On the live site this button opens the clinic's secure Hushmail for Healthcare form in a new tab. Patients choose the visit type there:</p>
-  <ul class="opts"><li>New psychiatry patient <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li>New primary care patient <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li>Follow-up visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li>Telehealth visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li></ul>
-  <div class="note"><p>Not for emergencies. Call 911, or call or text 988.</p></div>
-  <p style="margin:18px 0 0"><a class="btn btn-ghost" href="tel:+16303876577"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.500 5.5a2 2 0 0 1 2-2z"/></svg>Call 630-387-6577</a></p>
-  <small>No patient details are collected or stored on this website.</small>
+  <p>Leave your details and the clinic will call you back to set a time. Patients or their representatives can fill this in.</p>
+  <form class="rq" id="rq" novalidate>
+    <div class="row2">
+      <div><label for="rq-fn">First name</label><input id="rq-fn" name="first-name" type="text" autocomplete="given-name" required></div>
+      <div><label for="rq-ln">Last name</label><input id="rq-ln" name="last-name" type="text" autocomplete="family-name" required></div>
+    </div>
+    <div class="row2">
+      <div><label for="rq-ph">Phone number</label><input id="rq-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div><label for="rq-em">Email</label><input id="rq-em" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <div><label for="rq-sv">Type of service</label>
+      <select id="rq-sv" name="service" required>
+        <option value="">Choose one</option>
+        <option>New psychiatry patient</option>
+        <option>New primary care patient</option>
+        <option>Child or teen visit</option>
+        <option>DOT physical</option>
+        <option>Follow-up visit</option>
+        <option>Telehealth visit</option>
+      </select></div>
+    <div class="note"><p><strong>Not for emergencies.</strong> Call 911, or call or text 988. Please do not include medical details.</p></div>
+    <p class="rq-err" id="rq-err" role="alert" hidden>Please fill in every field so we can reach you.</p>
+    <div class="cta-row"><button class="btn btn-primary" type="submit">Send request</button><a class="btn btn-ghost" href="tel:+16303876577"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.500 5.5a2 2 0 0 1 2-2z"/></svg>Call 630-387-6577</a></div>
+  </form>
+  <div class="rq-done" id="rq-done" role="status" hidden><h3>Thank you. Your request is in.</h3><p>The clinic will call you back during office hours. This is a design preview, so nothing was actually sent or saved.</p></div>
 </div></dialog>
 <dialog id="soon"><div class="dlg"><button class="x" type="button" aria-label="Close" data-close>×</button><h2>Connected at launch</h2><p id="soont"></p></div></dialog>
 <script>
@@ -166,6 +186,9 @@
     t=e.target.closest('.burger'); if(t){var n=document.getElementById('nav');var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');return;}
     t=e.target.closest('button.sub'); if(t){var p=t.parentNode;var o2=p.classList.toggle('open');t.setAttribute('aria-expanded',o2);}
   });
+  var f=document.getElementById('rq');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();var ok=true;[].forEach.call(f.querySelectorAll('[required]'),function(el){var bad=!el.value.trim()||(el.type==='email'&&el.value.indexOf('@')<1);el.setAttribute('aria-invalid',bad);if(bad)ok=false;});document.getElementById('rq-err').hidden=ok;if(ok){f.hidden=true;document.getElementById('rq-done').hidden=false;f.reset();}});
+  b.addEventListener('close',function(){f.hidden=false;document.getElementById('rq-done').hidden=true;document.getElementById('rq-err').hidden=true;});}
 })();
 </script>
 </body></html>
