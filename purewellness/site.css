@@ -341,7 +341,7 @@ dialog{max-width:560px;max-height:calc(100vh - 24px);overflow:auto}
 .hero2{position:relative;color:#fff;background:#2c4541;isolation:isolate}
 .hero2 .bg{position:absolute;inset:0;background:url(img/hero-wide.jpg) 0 0/cover no-repeat;z-index:-2}
 .hero2::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(38,58,54,.93) 0%,rgba(38,58,54,.86) 38%,rgba(38,58,54,.35) 62%,rgba(38,58,54,0) 80%)}
-.hero2 .wrap{min-height:700px;display:flex;align-items:center;justify-content:flex-end;padding-top:70px;padding-bottom:130px}
+.hero2 .wrap{min-height:clamp(660px,47vw,920px);display:flex;align-items:center;justify-content:flex-end;padding-top:70px;padding-bottom:130px}
 .hero2 .txt{max-width:560px}
 .hero2 h1{color:#fff;font-weight:400;margin-bottom:18px}
 .hero2 .sub{font:600 14px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#E9D9C6;margin:0 0 18px}
