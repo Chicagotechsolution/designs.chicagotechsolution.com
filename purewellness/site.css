@@ -411,3 +411,5 @@ img{height:auto}
 .svc.ask{background:var(--mist);border-color:#DDE3D6;justify-content:center}
 .svc.ask:hover{transform:none;box-shadow:none}
 .svc.ask .in{justify-content:center;flex:0 1 auto}
+
+.mapimg{width:100%;height:auto;display:block}
