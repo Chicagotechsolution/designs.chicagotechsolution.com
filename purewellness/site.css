@@ -445,3 +445,8 @@ img{height:auto}
 .btn-tan{background:var(--tan);color:#fff;border-radius:4px;padding:15px 38px;font:600 14px var(--ui);letter-spacing:.14em;text-transform:uppercase;display:inline-block;text-decoration:none}
 .btn-tan:hover{background:#a67f5c;color:#fff}
 @media (max-width:900px){.intro .welcome{grid-template-columns:1fr;gap:30px}.intro .welcome .ph{max-width:340px;margin:0 auto;order:-1}}
+
+/* hero v3: patient photo left, text panel right */
+.hero2 .bg{right:auto;width:54%;background:url(img/hero-child.jpg) 50% 12%/cover no-repeat}
+.hero2::before{background:linear-gradient(270deg,#2c4541 0%,#2c4541 47%,rgba(44,69,65,.55) 52%,rgba(44,69,65,0) 60%)}
+@media (min-width:901px){.hero2 .txt{max-width:min(560px,42vw)}}
