@@ -453,3 +453,6 @@ img{height:auto}
 
 @media (max-width:900px){.steps{grid-template-columns:1fr!important}}
 .steps li,.card,.faq summary{overflow-wrap:anywhere}
+
+.svc.sq img{aspect-ratio:1/1;object-position:50% 0}
+@media (max-width:900px){.svc.sq img{aspect-ratio:1/1}}
